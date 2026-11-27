@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For You 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fdf0da;--peach:#f5c9a6;--wine:#8b1a1a;--rose:#d9647a;--ink:#6b3a3a;--card:rgba(255,248,240,.82);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:linear-gradient(170deg,var(--cream),var(--peach));background-attachment:fixed;color:var(--ink);font-family:'Caveat',cursive,sans-serif;font-size:20px;overflow-x:hidden}
+h1,h2,.script{font-family:'Dancing Script',cursive,serif;color:var(--wine);margin:0}
+.scr{display:none;min-height:100vh;padding:28px 18px 60px;flex-direction:column;align-items:center;position:relative;z-index:2}
+.scr.on{display:flex;animation:in .9s ease both}
+@keyframes in{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+button{font-family:inherit;cursor:pointer;border:0}
+.btn{background:var(--wine);color:#fff3e6;font-size:22px;padding:12px 30px;border-radius:40px;box-shadow:0 8px 22px rgba(139,26,26,.28);transition:transform .2s}
+.btn:active{transform:scale(.95)}
+.back{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:14px;z-index:20;background:var(--card);padding:6px 16px;border-radius:20px;color:var(--wine);font-size:18px;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+/* rose rain */
+#rain{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden;transition:opacity 1.2s}
+#rain svg{position:absolute;top:-120px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(125vh) rotate(var(--r))}}
+/* intro */
+#intro{justify-content:center;text-align:center;gap:14px}
+#intro h1{font-size:clamp(46px,12vw,86px);animation:glow 3s 1s infinite alternate}
+@keyframes glow{to{text-shadow:0 0 22px rgba(217,100,122,.55)}}
+.sub{font-family:'Dancing Script';font-size:26px;color:var(--ink);opacity:.85}
+.couple{width:170px;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.quote{background:var(--card);padding:20px 26px;border-radius:18px;box-shadow:0 10px 30px rgba(139,26,26,.12);font-family:'Dancing Script';font-size:23px;line-height:1.7;color:var(--wine)}
+.quote mark{background:linear-gradient(transparent 45%,rgba(217,100,122,.4) 45%);color:inherit;padding:0 3px;border-radius:4px}
+.quote mark.g{background:linear-gradient(transparent 45%,rgba(120,190,130,.45) 45%)}
+.quote mark.y{background:linear-gradient(transparent 45%,rgba(240,190,80,.5) 45%)}
+/* keypad */
+#lock{justify-content:center;text-align:center}
+.lockicon{width:74px;height:74px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:34px;box-shadow:0 6px 20px rgba(0,0,0,.1);margin:0 auto 8px}
+.dots{display:flex;gap:14px;justify-content:center;margin:16px 0 26px}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid #b99;transition:.25s}
+.dots i.f{background:#2f8f4e;border-color:#2f8f4e;transform:scale(1.2)}
+.pad{display:grid;grid-template-columns:repeat(3,70px);gap:14px;justify-content:center}
+.pad button{height:70px;border-radius:50%;background:var(--card);font-size:26px;color:var(--ink);box-shadow:0 4px 12px rgba(0,0,0,.08);transition:.15s}
+.pad button:active{transform:scale(.88);background:#fff}
+.shake{animation:shake .45s}
+@keyframes shake{25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
+#hint{min-height:26px;color:var(--rose);margin-top:14px}
+/* hub */
+#hub{justify-content:center;text-align:center}
+#hub h2{font-size:clamp(38px,9vw,60px);margin-bottom:6px}
+.grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:26px;width:min(440px,100%)}
+.tile{background:var(--card);border-radius:22px;padding:26px 10px;font-size:25px;color:var(--wine);font-family:'Dancing Script';box-shadow:0 10px 26px rgba(139,26,26,.14);transition:transform .25s}
+.tile:hover{transform:translateY(-6px) rotate(-1.5deg)}
+.tile b{display:block;font-size:44px;margin-bottom:4px;font-weight:400}
+/* gallery */
+#pics h2,#letter h2,#bq h2,#games h2{font-size:42px;margin:20px 0 14px;text-align:center}
+.wall{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;max-width:900px}
+.pol{width:150px;background:#fff;padding:9px 9px 30px;box-shadow:0 8px 20px rgba(0,0,0,.2);transform:rotate(var(--a));transition:.3s;cursor:pointer;animation:drop .8s both;animation-delay:var(--d)}
+.pol:hover{transform:rotate(0) scale(1.1);z-index:5}
+.pol .im{height:150px;background:linear-gradient(135deg,#f7b9c4,#f9d9a8);display:grid;place-items:center;font-size:44px;background-size:cover;background-position:center}
+.pol p{margin:6px 0 0;text-align:center;font-size:17px}
+@keyframes drop{from{opacity:0;transform:translateY(-60px) rotate(20deg)}}
+#lb{position:fixed;inset:0;background:rgba(60,20,20,.78);z-index:60;display:none;place-items:center}
+#lb.on{display:grid}
+#lb div{width:min(88vw,420px);height:min(70vh,420px);background:#f9d9a8 center/cover;border:12px solid #fff;border-bottom-width:44px;display:grid;place-items:center;font-size:90px}
+/* letter */
+.paper{background:linear-gradient(#fff6f0,#fbe6dd);width:min(560px,100%);padding:30px 26px;border-radius:6px;box-shadow:0 14px 40px rgba(139,26,26,.18);font-size:23px;line-height:1.7;min-height:200px;white-space:pre-wrap}
+#end{font-size:clamp(40px,11vw,72px);margin-top:34px;opacity:0;transition:opacity 2s;text-align:center}
+#end.on{opacity:1}
+/* bouquet */
+.stage{position:relative;width:min(340px,92vw);height:420px}
+.fl{position:absolute;left:50%;bottom:92px;width:0;transform-origin:bottom center;transform:rotate(var(--a)) scaleY(0);animation:grow 1.1s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes grow{to{transform:rotate(var(--a)) scaleY(1)}}
+.fl .st{position:absolute;bottom:0;left:-2px;width:4px;height:var(--h);background:linear-gradient(#5a9a5a,#3b7a45);border-radius:3px}
+.fl svg{position:absolute;left:-30px;bottom:calc(var(--h) - 28px);width:60px;height:60px;animation:sway 3s ease-in-out infinite alternate}
+@keyframes sway{to{transform:rotate(8deg)}}
+.vase{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:150px;z-index:3}
+.pick{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.pick button{width:62px;height:62px;border-radius:50%;background:var(--card);box-shadow:0 4px 12px rgba(0,0,0,.12);padding:6px;transition:.2s}
+.pick button:active{transform:scale(.85)}
+.note{min-height:34px;font-family:'Dancing Script';font-size:28px;color:var(--wine);text-align:center;margin-top:12px}
+/* games */
+.tabs{display:flex;gap:10px;margin-bottom:14px}
+.tabs button{background:var(--card);padding:8px 22px;border-radius:30px;font-size:21px;color:var(--wine)}
+.tabs button.on{background:var(--wine);color:#fff}
+.panel{display:none;width:min(420px,100%);text-align:center}
+.panel.on{display:block}
+.hud{display:flex;justify-content:space-between;font-size:24px;color:var(--wine);margin-bottom:8px}
+#field{position:relative;height:380px;background:var(--card);border-radius:20px;overflow:hidden;box-shadow:inset 0 0 30px rgba(217,100,122,.15);touch-action:manipulation}
+#field span{position:absolute;top:-50px;font-size:38px;cursor:pointer;animation:fall2 linear forwards;user-select:none}
+@keyframes fall2{to{transform:translateY(450px)}}
+#field .pop{animation:pop .4s forwards}
+@keyframes pop{to{transform:scale(2.2);opacity:0}}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.card{aspect-ratio:1;perspective:500px;background:none;padding:0}
+.card div{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s}
+.card.o div{transform:rotateY(180deg)}
+.card b,.card u{position:absolute;inset:0;display:grid;place-items:center;border-radius:14px;backface-visibility:hidden;font-weight:400;text-decoration:none}
+.card u{background:linear-gradient(135deg,var(--rose),var(--wine));color:#fff;font-size:26px}
+.card b{background:#fff;transform:rotateY(180deg);font-size:34px}
+.card.m b{background:#ffe3e8}
+.msg{margin-top:14px;font-family:'Dancing Script';font-size:28px;color:var(--wine);min-height:40px}
+/* ambient hearts */
+.fh{position:fixed;bottom:-30px;z-index:1;pointer-events:none;animation:up linear forwards;opacity:.7}
+@keyframes up{to{transform:translateY(-110vh) translateX(var(--x));opacity:0}}
+.nm{font-size:clamp(40px,11vw,72px);background:linear-gradient(90deg,#8b1a1a,#d9647a,#e8a04a,#d9647a,#8b1a1a);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 5s linear infinite}
+@keyframes shim{to{background-position:300% 0}}
+.spk{position:fixed;z-index:80;pointer-events:none;font-size:16px;animation:spk .9s forwards}
+@keyframes spk{to{opacity:0;transform:translateY(24px) scale(.3) rotate(120deg)}}
+.rcard{width:min(360px,100%);min-height:210px;background:linear-gradient(135deg,#fff6f0,#fbd9dc);border-radius:22px;padding:30px 24px;display:grid;place-items:center;font-family:'Dancing Script';font-size:28px;line-height:1.4;color:var(--wine);box-shadow:0 14px 40px rgba(139,26,26,.2);text-align:center;animation:pop2 .6s}
+@keyframes pop2{from{transform:scale(.7) rotate(-6deg);opacity:0}}
+.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:min(380px,100%);margin:14px 0}
+.cnt div{background:var(--card);border-radius:16px;padding:14px 4px;text-align:center;box-shadow:0 6px 16px rgba(139,26,26,.12)}
+.cnt b{display:block;font-family:'Dancing Script';font-size:34px;color:var(--wine);font-weight:700}
+.beat{font-size:70px;animation:beat 1.1s infinite;margin-top:10px}
+@keyframes beat{15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+.hb{font-size:clamp(44px,13vw,84px);text-align:center;line-height:1.05;margin-top:6px}
+.hb span{display:inline-block;animation:bnc 1.6s ease-in-out infinite;animation-delay:calc(var(--i)*.08s);background:linear-gradient(180deg,#d9647a,#8b1a1a);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes bnc{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-14px) rotate(-4deg)}}
+.cake{width:min(280px,72vw);margin:6px auto 0;display:block;cursor:pointer;filter:drop-shadow(0 12px 18px rgba(139,26,26,.25))}
+.flm{transform-origin:center bottom;animation:flk .35s infinite alternate;transition:opacity .5s,transform .5s}
+@keyframes flk{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.9,1.12) rotate(3deg)}}
+.cake.out .flm{opacity:0;transform:scale(0)}
+.cf{position:fixed;top:-20px;width:10px;height:14px;z-index:75;pointer-events:none;animation:cfall linear forwards}
+@keyframes cfall{to{transform:translateY(112vh) rotate(720deg)}}
+.bdate{font-family:'Dancing Script';font-size:26px;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="rain"></div>
+
+<!-- 1. INTRO -->
+<section class="scr on" id="intro">
+  <div class="script nm" id="nm"></div>
+  <h1>From me to you.</h1>
+  <div class="sub">This is how much I love you.</div>
+  <div class="sub" style="color:var(--wine)">🎂 Happy Birthday, my love, my jaanu – 28 November 🎈</div>
+  <svg class="couple" viewBox="0 0 120 110"><path d="M60 100C20 70 6 48 6 30a24 24 0 0 1 54-8 24 24 0 0 1 54 8c0 18-14 40-54 70z" fill="#d9647a"/><path d="M60 88C30 64 20 48 20 34a16 16 0 0 1 40-6 16 16 0 0 1 40 6c0 14-10 30-40 54z" fill="#f08a9c"/><circle cx="45" cy="38" r="8" fill="#fde7d0"/><circle cx="75" cy="38" r="8" fill="#fde7d0"/></svg>
+  <div class="quote">In your <mark>smile</mark>, I found my <mark class="g">peace</mark>.<br>In your <mark>love</mark>, I found my <mark class="y">home</mark>.</div>
+  <button class="btn" onclick="enter()">Open my heart 💌</button>
+</section>
+
+<!-- 2. PASSKEY -->
+<section class="scr" id="lock">
+  <button class="back" onclick="go('intro')">‹ Home</button>
+  <div class="lockicon">🔒</div>
+  <h2 style="font-size:38px">Enter Passkey</h2>
+  <div class="dots"><i></i><i></i><i></i><i></i></div>
+  <div class="pad" id="pad"></div>
+  <div id="hint"></div>
+</section>
+
+<!-- 3. HUB -->
+<section class="scr" id="hub">
+  <button class="back" onclick="go('intro')">‹ Home</button>
+  <h2 id="hello"></h2>
+  <div class="sub">Pick something, my love 💗</div>
+  <div class="grid4">
+    <button class="tile" onclick="go('bday')"><b>🎂</b>Birthday Wish</button>
+    <button class="tile" onclick="go('pics')"><b>📸</b>Our Memories</button>
+    <button class="tile" onclick="go('letter');typeLetter()"><b>💌</b>My Letter</button>
+    <button class="tile" onclick="go('bq')"><b>💐</b>Your Bouquet</button>
+    <button class="tile" onclick="go('games')"><b>🎮</b>Play Together</button>
+    <button class="tile" onclick="go('reasons');nextReason()"><b>💝</b>Why I Love You</button>
+    <button class="tile" onclick="go('days')"><b>⏳</b>Our Time</button>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="scr" id="pics"><button class="back" onclick="go('hub')">‹ Back</button>
+  <h2>Our Memories</h2><div class="wall" id="wall"></div></section>
+<div id="lb" onclick="this.classList.remove('on')"><div id="lbi"></div></div>
+
+<!-- LETTER -->
+<section class="scr" id="letter"><button class="back" onclick="go('hub')">‹ Back</button>
+  <h2>For my favourite person</h2><div class="paper" id="paper"></div>
+  <div class="script" id="end">I will always love you<div class="sub" style="margin-top:6px">From, your forever</div></div></section>
+
+<!-- BOUQUET -->
+<section class="scr" id="bq"><button class="back" onclick="go('hub')">‹ Back</button>
+  <h2>Build your bouquet</h2>
+  <div class="stage" id="stage">
+    <svg class="vase" viewBox="0 0 150 120"><path d="M35 8h80c-4 22 14 36 14 66 0 28-22 42-54 42S21 102 21 74C21 44 39 30 35 8z" fill="#f3d9c4" stroke="#d9a98a" stroke-width="3"/><path d="M30 60h90" stroke="#d9647a" stroke-width="5" opacity=".6"/><path d="M75 78c-10-9-16-14-16-19a8 8 0 0 1 16-2 8 8 0 0 1 16 2c0 5-6 10-16 19z" fill="#d9647a"/></svg>
+  </div>
+  <div class="pick" id="pick"></div>
+  <div class="note" id="bnote">Tap a flower to add it 🌸</div>
+  <button class="btn" style="margin-top:8px;font-size:18px;padding:8px 22px" onclick="clearBq()">Start over</button></section>
+
+<!-- BIRTHDAY -->
+<section class="scr" id="bday"><button class="back" onclick="go('hub')">Menu ›</button>
+  <div class="hb script" id="hbt"></div>
+  <div class="bdate">28 November 🎉</div>
+  <svg class="cake" id="cake" viewBox="0 0 220 210" onclick="blow()">
+    <ellipse cx="110" cy="190" rx="105" ry="14" fill="#f3d9c4"/>
+    <rect x="22" y="125" width="176" height="62" rx="14" fill="#f7a8ba"/><rect x="22" y="125" width="176" height="14" rx="7" fill="#fff3ea"/>
+    <rect x="50" y="80" width="120" height="50" rx="12" fill="#e86f8c"/><rect x="50" y="80" width="120" height="13" rx="6" fill="#fff3ea"/>
+    <g fill="#fff3ea"><circle cx="70" cy="142" r="7"/><circle cx="110" cy="145" r="8"/><circle cx="150" cy="142" r="7"/><circle cx="80" cy="98" r="6"/><circle cx="140" cy="98" r="6"/></g>
+    <g fill="#c9484f"><circle cx="45" cy="165" r="6"/><circle cx="85" cy="170" r="6"/><circle cx="135" cy="170" r="6"/><circle cx="175" cy="165" r="6"/></g>
+    <g><rect x="76" y="52" width="8" height="30" rx="3" fill="#f6c431"/><rect x="106" y="48" width="8" height="34" rx="3" fill="#7ec8e3"/><rect x="136" y="52" width="8" height="30" rx="3" fill="#a46bd1"/></g>
+    <g class="fg"><path class="flm" d="M80 24c8 10 8 18 0 26-8-8-8-16 0-26z" fill="#ffb02e"/><path class="flm" d="M110 20c8 10 8 18 0 26-8-8-8-16 0-26z" fill="#ffb02e" style="animation-delay:.1s"/><path class="flm" d="M140 24c8 10 8 18 0 26-8-8-8-16 0-26z" fill="#ffb02e" style="animation-delay:.2s"/></g>
+  </svg>
+  <div class="msg" id="bmsg" style="max-width:420px;text-align:center">Make a wish, then tap the cake to blow the candles 🕯️</div>
+  <button class="btn" onclick="blow()">Blow the candles 🎂</button>
+  <button class="btn" style="margin-top:14px;background:var(--rose)" onclick="go('hub')">Open my surprises 💗</button></section>
+
+<!-- REASONS -->
+<section class="scr" id="reasons"><button class="back" onclick="go('hub')">‹ Back</button>
+  <h2 style="font-size:42px;margin:20px 0 18px">Why I love you</h2>
+  <div class="rcard" id="rc"></div>
+  <button class="btn" style="margin-top:22px" onclick="nextReason()">Another reason 💗</button></section>
+
+<!-- DAYS -->
+<section class="scr" id="days"><button class="back" onclick="go('hub')">‹ Back</button>
+  <h2 style="font-size:42px;margin:20px 0 6px">Loving you for</h2>
+  <div class="cnt"><div><b id="cd">0</b>days</div><div><b id="ch">0</b>hours</div><div><b id="cm">0</b>mins</div><div><b id="cs">0</b>secs</div></div>
+  <div class="beat">❤️</div>
+  <div class="note">And every second, I choose you again.</div></section>
+
+<!-- GAMES -->
+<section class="scr" id="games"><button class="back" onclick="go('hub')">‹ Back</button>
+  <h2>Play Together</h2>
+  <div class="tabs"><button class="on" onclick="tab(0,this)">Catch hearts</button><button onclick="tab(1,this)">Match us</button></div>
+  <div class="panel on" id="p0">
+    <div class="hud"><span>💗 <b id="sc">0</b></span><span>⏱ <b id="tm">30</b>s</span></div>
+    <div id="field"></div>
+    <div class="msg" id="gmsg">Tap the hearts before they fall!</div>
+    <button class="btn" id="startC" onclick="startCatch()" style="font-size:19px;padding:9px 26px">Start</button>
+  </div>
+  <div class="panel" id="p1">
+    <div class="hud"><span>Moves: <b id="mv">0</b></span><button class="btn" onclick="buildMem()" style="font-size:16px;padding:5px 16px">Shuffle</button></div>
+    <div class="mem" id="mem"></div>
+    <div class="msg" id="mmsg"></div>
+  </div>
+</section>
+
+<script>
+/* ============ EDIT THESE ============ */
+const START  = "2024-11-28";         // the date your love story began (YYYY-MM-DD)
+const NAME   = "Kulsum";            // her name or nickname
+const PASS   = "2814";               // 4-digit passkey (e.g. your anniversary DDMM)
+
+                   // add photo links or leave empty. e.g. {src:"https://.../1.jpg",cap:"Our first date"}
+const PHOTOS = [
+  {src:"photos/1.jpeg", cap:"Our mirror selfi"},
+  {src:"photos/2.jpeg", cap:"That first time"},
+  {src:"photos/3.jpeg", cap:"Our first date"},
+  {src:"photos/4.jpeg", cap:"Us being silly"},
+  {src:"photos/5.jpeg", cap:"Forever"},
+  {src:"photos/6.jpeg", cap:"My favourite person"},
+  {src:"photos/7.jpeg", cap:"My lovely jaanu"},
+  {src:"photos/8.jpeg", cap:"My cutest girl"}
+];
+const LETTER = `To My Dearest Jaanu,
+
+I am writing this little note just because you have been on my mind all day long, which is nothing new since you pretty much live there anyway.
+
+Every single time I think about your smile your face and you. You have this wonderful way of making the whole world feel brighter and sweeter just by being you.
+
+Thank you for being with me, and the beautiful comfort of knowing you are mine. I count myself incredibly lucky to hold your hand and walk through life beside you.
+
+mera bachha i like ur lips soo much look at ur eyes kette pyaare you'r face soo cute mere words kum padjaatin watte adorable hin tume.
+
+happest birthday my little sweetheart mai aapke har birthday me saat rehna chaatun jaanu. you know i like the way you're wo tumara childishness i love the most wo tumare pyaare harkatan soo cute
+
+all the way ur perfect for me uff jaanu....... i know tuje ladna pasd manje tuje fire lagaako chedna pasd at last manaana b pasd. don't wrry about anythings har ek tumare muskil waqat me mai tumare saat rahtun honde
+
+zyaada overthink nakko kar jaanu last ku maich rahnaso tere saat. 
+
+you are the most beautiful girl in my life from all the cosmic sights meri jaan. i know mai aapko bhot baar hurt karko hun but am not mean to hurt you sorry my sweetheart Please never forget how deeply you are loved and cherished.
+
+Yours, Your Love`;
+/* ==================================== */
+
+const $=s=>document.querySelector(s), R=(a,b)=>a+Math.random()*(b-a);
+function go(id){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));$('#'+id).classList.add('on');scrollTo(0,0);if(id=='pics')wall();if(id=='days')days();if(id=='bday')bdayStart();$('#hello').textContent='Welcome, '+NAME+' 💗'}
+
+/* rose rain */
+function rose(c1,c2){let p='';for(let i=0;i<8;i++){const a=i*45*Math.PI/180;p+=`<circle cx="${50+38*Math.cos(a)}" cy="${50+38*Math.sin(a)}" r="14" fill="${c2}"/>`}
+ return `<svg viewBox="0 0 100 100">${p}<circle cx="50" cy="50" r="36" fill="${c1}"/><path d="M28 50a22 22 0 1 1 22 22M38 50a12 12 0 1 1 12 12" stroke="${c2}" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/><circle cx="50" cy="50" r="4" fill="${c2}"/></svg>`}
+const COLORS=[['#e86f6f','#c9484f'],['#f7b5c4','#e58aa3'],['#fffaf2','#e6d5c3'],['#f09a78','#d9704f']];
+(function(){const r=$('#rain');let h='';for(let i=0;i<90;i++){const c=COLORS[i%4],s=R(50,110);
+ h+=`<span style="display:contents">${rose(c[0],c[1]).replace('<svg','<svg style="left:'+R(-5,100)+'%;width:'+s+'px;height:'+s+'px;animation-duration:'+R(3.5,6)+'s;animation-delay:'+R(0,3.5)+'s;--r:'+R(-300,300)+'deg"')}</span>`}
+ r.innerHTML=h;setTimeout(()=>{r.style.opacity=0},7500);setTimeout(()=>r.remove(),9000)})();
+
+/* ambient hearts */
+setInterval(()=>{const h=document.createElement('div');h.className='fh';h.textContent=['💗','🌸','💕','✨'][Math.floor(R(0,4))];
+ h.style.cssText=`left:${R(0,96)}%;font-size:${R(14,28)}px;animation-duration:${R(7,12)}s;--x:${R(-40,40)}px`;document.body.append(h);setTimeout(()=>h.remove(),12500)},1100);
+function burst(){for(let i=0;i<26;i++){const h=document.createElement('div');h.className='fh';h.style.zIndex=70;h.textContent=['💖','🌹','💗','✨'][i%4];
+ h.style.cssText+=`left:${R(5,90)}%;font-size:${R(22,40)}px;animation-duration:${R(2.5,5)}s;--x:${R(-80,80)}px`;document.body.append(h);setTimeout(()=>h.remove(),5500)}}
+
+/* passkey */
+let code='';
+const pad=$('#pad');[1,2,3,4,5,6,7,8,9,'',0,'Clear'].forEach(k=>{const b=document.createElement('button');b.textContent=k;if(k==='')b.style.visibility='hidden';if(k==='Clear')b.style.fontSize='16px';
+ b.onclick=()=>{if(k==='Clear'){code=''}else if(code.length<4){code+=k}
+  document.querySelectorAll('.dots i').forEach((d,i)=>d.classList.toggle('f',i<code.length));
+  if(code.length==4){setTimeout(()=>{if(code===PASS){$('#hint').textContent='✓ Unlocked';unlocked=true;burst();setTimeout(()=>go('bday'),1300)}
+   else{$('#hint').textContent='Not quite… think of our special day 💭';$('.dots').classList.add('shake');setTimeout(()=>$('.dots').classList.remove('shake'),500);code='';document.querySelectorAll('.dots i').forEach(d=>d.classList.remove('f'))}},250)}};
+ pad.append(b)});
+
+/* gallery */
+function wall(){const w=$('#wall');if(w.dataset.done)return;w.dataset.done=1;
+ PHOTOS.forEach((p,i)=>{const d=document.createElement('div');d.className='pol';d.style.cssText=`--a:${R(-7,7)}deg;--d:${i*.2}s`;
+  const bg=p.src?`background-image:url('${p.src}')`:'';d.innerHTML=`<div class="im" style="${bg}">${p.src?'':'💞'}</div><p>${p.cap||''}</p>`;
+  d.onclick=()=>{const l=$('#lbi');l.style.backgroundImage=p.src?`url('${p.src}')`:'';l.textContent=p.src?'':'💞';$('#lb').classList.add('on')};w.append(d)})}
+
+/* letter */
+let typing;function typeLetter(){clearInterval(typing);const el=$('#paper'),e=$('#end');el.textContent='';e.classList.remove('on');let i=0;
+ typing=setInterval(()=>{el.textContent+=LETTER[i++];if(i>=LETTER.length){clearInterval(typing);e.classList.add('on');burst()}},38)}
+
+/* bouquet */
+function petals(n,c,mid,r1,r2,pr){let s='';for(let i=0;i<n;i++)s+=`<ellipse cx="50" cy="${50-r1}" rx="${pr}" ry="${r2}" fill="${c}" transform="rotate(${i*360/n} 50 50)"/>`;return `<svg viewBox="0 0 100 100">${s}<circle cx="50" cy="50" r="${r1*.7}" fill="${mid}"/></svg>`}
+const tulip=`<svg viewBox="0 0 100 100"><path d="M22 30q-4 40 28 58 32-18 28-58l-14 14-14-22-14 22z" fill="#a46bd1"/><path d="M50 22l-14 22q14 30 14 44 0-14 14-44z" fill="#c795ec"/></svg>`;
+const KINDS=[rose('#e86f6f','#c9484f'),rose('#fffaf2','#e6d5c3'),rose('#f7b5c4','#e58aa3'),petals(14,'#f6c431','#6b3d1b',22,22,8),tulip,petals(8,'#ff9ec0','#fff3a0',26,22,13)];
+const pk=$('#pick');KINDS.forEach(k=>{const b=document.createElement('button');b.innerHTML=k;b.onclick=()=>addFlower(k);pk.append(b)});
+const NOTES=['Beautiful…','Even prettier with you 🌹','Just for you, always','One more? 💗','Getting dreamy ✨','Not as lovely as you though'];let fc=0;
+function addFlower(k){const st=$('#stage');if(fc>=16){$('#bnote').textContent='Your bouquet is full — just like my heart 💞';burst();return}
+ const f=document.createElement('div');f.className='fl';const a=-52+fc*(104/15)+R(-4,4);
+ f.style.cssText=`--a:${a}deg;--h:${R(170,235)}px;animation-delay:0s`;f.innerHTML=`<div class="st"></div>${k}`;st.insertBefore(f,st.firstChild);fc++;
+ $('#bnote').textContent=NOTES[fc%NOTES.length]}
+function clearBq(){document.querySelectorAll('.fl').forEach(f=>f.remove());fc=0;$('#bnote').textContent='Tap a flower to add it 🌸'}
+
+/* games */
+function tab(n,b){document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ document.querySelectorAll('.panel').forEach((p,i)=>p.classList.toggle('on',i==n));if(n==1&&!$('#mem').children.length)buildMem()}
+let score=0,tl,sp,run=false;
+function startCatch(){if(run)return;run=true;score=0;let t=30;$('#sc').textContent=0;$('#tm').textContent=t;$('#gmsg').textContent='Go go go!';$('#startC').style.display='none';$('#field').innerHTML='';
+ sp=setInterval(()=>{const h=document.createElement('span');h.textContent=['💗','💖','🌹','💕'][Math.floor(R(0,4))];h.style.cssText=`left:${R(2,88)}%;animation-duration:${R(2.2,3.8)}s`;
+  const hit=e=>{e.preventDefault();if(h.classList.contains('pop'))return;h.classList.add('pop');$('#sc').textContent=++score;setTimeout(()=>h.remove(),400)};
+  h.onpointerdown=hit;$('#field').append(h);setTimeout(()=>h.remove(),4000)},520);
+ tl=setInterval(()=>{$('#tm').textContent=--t;if(t<=0){clearInterval(tl);clearInterval(sp);run=false;$('#startC').style.display='';$('#startC').textContent='Play again';
+  $('#gmsg').textContent=score>=25?`${score} hearts! You stole all of mine 💘`:`${score} hearts! You already own mine 💗`;burst()}},1000)}
+let first=null,lock=false,moves=0,pairs=0;
+function buildMem(){const m=$('#mem');m.innerHTML='';moves=0;pairs=0;first=null;$('#mv').textContent=0;$('#mmsg').textContent='';
+ const e=['🌹','💍','🧸','🍫','🌙','🦋','💌','🎀'];[...e,...e].sort(()=>Math.random()-.5).forEach(x=>{const c=document.createElement('button');c.className='card';c.innerHTML=`<div><u>♥</u><b>${x}</b></div>`;c.dataset.k=x;
+  c.onclick=()=>{if(lock||c.classList.contains('o'))return;c.classList.add('o');if(!first){first=c;return}
+   $('#mv').textContent=++moves;if(first.dataset.k===c.dataset.k){first.classList.add('m');c.classList.add('m');first=null;if(++pairs==8){$('#mmsg').textContent=`Matched in ${moves} moves — we always match 💞`;burst()}}
+   else{lock=true;const a=first;first=null;setTimeout(()=>{a.classList.remove('o');c.classList.remove('o');lock=false},800)}};m.append(c)})}
+/* extras */
+let unlocked=false;$('#nm').textContent='For '+NAME;
+function enter(){go(unlocked?'hub':'lock')}
+const WHY=['Your smile fixes my worst days.','You make ordinary moments feel magical.','Your laugh is my favourite sound.','You are kind to everyone, even when no one is watching.','With you, home is a person.','You believe in me when I forget to.','Your eyes could win any argument.','You make me want to be better.','Every plan is nicer with you in it.','Because you are simply you,`such a cutuu ur`, '+NAME+'.'];let wi=-1;
+function nextReason(){wi=(wi+1)%WHY.length;const c=$('#rc');c.style.animation='none';c.offsetWidth;c.style.animation='';c.textContent=WHY[wi]}
+let dt;function days(){clearInterval(dt);const tick=()=>{const d=Math.max(0,Date.now()-new Date(START+'T00:00:00').getTime());$('#cd').textContent=Math.floor(d/864e5);$('#ch').textContent=Math.floor(d/36e5)%24;$('#cm').textContent=Math.floor(d/6e4)%60;$('#cs').textContent=Math.floor(d/1e3)%60};tick();dt=setInterval(tick,1000)}
+/* birthday */
+function confetti(n=90){const c=['#e86f6f','#f6c431','#7ec8e3','#a46bd1','#f7a8ba','#6fcf97','#ff9f43'];for(let i=0;i<n;i++){const d=document.createElement('div');d.className='cf';d.style.cssText=`left:${R(0,100)}%;background:${c[i%7]};animation-duration:${R(2.5,5)}s;animation-delay:${R(0,1.2)}s;border-radius:${i%3?'2px':'50%'}`;document.body.append(d);setTimeout(()=>d.remove(),7000)}}
+function balloons(){for(let i=0;i<10;i++){const b=document.createElement('div');b.className='fh';b.style.zIndex=3;b.textContent='🎈';b.style.cssText+=`left:${R(2,92)}%;font-size:${R(44,70)}px;animation-duration:${R(6,10)}s;animation-delay:${R(0,2.5)}s;--x:${R(-50,50)}px;opacity:.9`;document.body.append(b);setTimeout(()=>b.remove(),13000)}}
+function bdayStart(){$('#cake').classList.remove('out');$('#bmsg').textContent='Make a wish, then tap the cake to blow the candles 🕯️';
+ $('#hbt').innerHTML=[...'Happy Birthday'].map((ch,i)=>ch==' '?'<br>':`<span style="--i:${i}">${ch}</span>`).join('')+`<br><span style="--i:15">${NAME}</span>`;confetti(70);balloons()}
+function blow(){const c=$('#cake');if(c.classList.contains('out'))return;c.classList.add('out');confetti(140);balloons();burst();
+ $('#bmsg').textContent='Happy Birthday, '+NAME+'! May every wish you made come true 🎉💖'}
+let lastS=0;addEventListener('pointermove',e=>{const n=Date.now();if(n-lastS<70)return;lastS=n;const s=document.createElement('div');s.className='spk';s.textContent=['✨','💗','🌸'][Math.floor(R(0,3))];s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.append(s);setTimeout(()=>s.remove(),900)});
+</script>
+</body>
+</html>
